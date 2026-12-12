@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - ТАТЬЯНА Beauty Salon</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h1 class="login-title">ТАТЬЯНА <em>Admin</em></h1>
+            <p class="login-subtitle">Панель управления сайтом</p>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Логин" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-primary">Войти</button>
+            </form>
+            <p class="login-hint">Логин: admin | Пароль: tatiana2026</p>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-main">ТАТЬЯНА</span>
+                <span class="logo-sub">Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Главная</span>
+                </a>
+                <a href="#" class="nav-item" data-section="services">
+                    <span class="nav-icon">💇</span>
+                    <span>Услуги</span>
+                </a>
+                <a href="#" class="nav-item" data-section="portfolio">
+                    <span class="nav-icon">📸</span>
+                    <span>Портфолио</span>
+                </a>
+                <a href="#" class="nav-item" data-section="promos">
+                    <span class="nav-icon">🎁</span>
+                    <span>Акции</span>
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <span class="nav-icon">📰</span>
+                    <span>Новости</span>
+                </a>
+                <a href="#" class="nav-item" data-section="faq">
+                    <span class="nav-icon">❓</span>
+                    <span>FAQ</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    <span>Выход</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="admin-header">
+                <h2 id="pageTitle">Панель управления</h2>
+                <div class="header-actions">
+                    <a href="../index.html" target="_blank" class="btn-secondary">Открыть сайт</a>
+                    <button class="btn-primary" onclick="saveAllData()">💾 Сохранить все</button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💇</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statServices">0</div>
+                            <div class="stat-label">Услуг</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📸</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statPortfolio">0</div>
+                            <div class="stat-label">Работ в портфолио</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎁</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statPromos">0</div>
+                            <div class="stat-label">Активных акций</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📰</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statNews">0</div>
+                            <div class="stat-label">Новостей</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Добро пожаловать в панель управления!</h3>
+                    <p>Здесь вы можете управлять всем контентом сайта:</p>
+                    <ul>
+                        <li>✏️ Редактировать услуги и цены</li>
+                        <li>📸 Добавлять работы в портфолио</li>
+                        <li>🎁 Создавать и редактировать акции</li>
+                        <li>📰 Публиковать новости</li>
+                        <li>❓ Обновлять раздел FAQ</li>
+                    </ul>
+                    <p><strong>Совет:</strong> Не забывайте нажимать "Сохранить все" после внесения изменений!</p>
+                </div>
+            </section>
+
+            <!-- SERVICES SECTION -->
+            <section id="services" class="content-section">
+                <div class="section-header">
+                    <h3>Управление услугами</h3>
+                    <button class="btn-primary" onclick="addService()">+ Добавить услугу</button>
+                </div>
+                <div id="servicesList" class="items-list"></div>
+            </section>
+
+            <!-- PORTFOLIO SECTION -->
+            <section id="portfolio" class="content-section">
+                <div class="section-header">
+                    <h3>Управление портфолио</h3>
+                    <button class="btn-primary" onclick="addPortfolioItem()">+ Добавить работу</button>
+                </div>
+                <div id="portfolioList" class="items-grid"></div>
+            </section>
+
+            <!-- PROMOS SECTION -->
+            <section id="promos" class="content-section">
+                <div class="section-header">
+                    <h3>Управление акциями</h3>
+                    <button class="btn-primary" onclick="addPromo()">+ Добавить акцию</button>
+                </div>
+                <div id="promosList" class="items-list"></div>
+            </section>
+
+            <!-- NEWS SECTION -->
+            <section id="news" class="content-section">
+                <div class="section-header">
+                    <h3>Управление новостями</h3>
+                    <button class="btn-primary" onclick="addNews()">+ Добавить новость</button>
+                </div>
+                <div id="newsList" class="items-list"></div>
+            </section>
+
+            <!-- FAQ SECTION -->
+            <section id="faq" class="content-section">
+                <div class="section-header">
+                    <h3>Управление FAQ</h3>
+                    <button class="btn-primary" onclick="addFAQ()">+ Добавить вопрос</button>
+                </div>
+                <div id="faqList" class="items-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL FOR EDITING -->
+    <div id="editModal" class="modal">
+        <div class="modal-backdrop" onclick="closeEditModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEditModal()">×</button>
+            <h3 id="modalTitle">Редактирование</h3>
+            <form id="editForm" onsubmit="handleEditSubmit(event)"></form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
